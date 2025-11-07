@@ -19,4 +19,10 @@ public class GlobalExceptionHandler {
         ApiResponse apiResponse = new ApiResponse(false, e.getMessage(), HttpStatus.CONFLICT.value(), LocalDateTime.now());
         return new ResponseEntity<>(apiResponse, HttpStatus.CONFLICT);
     }
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<ApiResponse> handleException(Exception ex) {
+        ApiResponse apiResponse =  new ApiResponse(false, "Something went wrong "+ex.getMessage(),
+                HttpStatus.INTERNAL_SERVER_ERROR.value(),LocalDateTime.now());
+        return new ResponseEntity<>(apiResponse, HttpStatus.INTERNAL_SERVER_ERROR);
+    }
 }
