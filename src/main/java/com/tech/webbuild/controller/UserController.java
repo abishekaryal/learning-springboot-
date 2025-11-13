@@ -21,11 +21,11 @@ public class UserController {
     private UserServiceImpl userService;
 
 
-    //    @PostMapping("/save")
-//    public ResponseEntity<String> saveuser(@RequestBody @Valid RegisterUserRequest requestUser) {
-//        userService.saveUser(requestUser);
-//        return ResponseEntity.ok("user create successfully");
-//    }
+        @PostMapping("/save")
+    public ResponseEntity<String> saveuser(@RequestBody @Valid RegisterUserRequest requestUser) {
+        userService.saveUser(requestUser);
+        return ResponseEntity.ok("user create successfully");
+    }
     @PostMapping("/list")
     public ResponseEntity<ApiResponse<?>> getUserList(@RequestBody @Valid PaginationDto paginationDto) {
         return userService.listUsers(paginationDto);
@@ -42,7 +42,7 @@ public class UserController {
     }
 
 
-    @PutMapping("/update")
+    @PutMapping("/update/{id}")
     public ResponseEntity<ApiResponse<?>> updateById(@RequestBody @Valid UpdateUser updateUser) {
         return userService.updateUserById(updateUser);
     }
